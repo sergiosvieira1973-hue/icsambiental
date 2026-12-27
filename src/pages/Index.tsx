@@ -231,6 +231,17 @@ const Index = () => {
         </div>
       </section>
 
+      <section className="container mx-auto px-4 py-16 md:py-20">
+        <div className="max-w-3xl mx-auto bg-card border border-border rounded-lg p-6 md:p-8">
+          <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground mb-6 text-center">Quem já trabalhou com a ICS</h2>
+          <blockquote className="text-muted-foreground leading-relaxed text-center">
+            A ICS realizou o mapeamento e o projeto para a implantação de contentores em toda a coleta de resíduos em Vitória ES. O trabalho mostrou que implantar contentores não é apenas colocá los na rua. O profissionalismo do Sr. Sergio Vieira conduziu todo o projeto, do início ao fim. Recomendo a ICS.
+          </blockquote>
+          <p className="mt-6 text-center font-semibold text-foreground">Hudson Bono</p>
+          <p className="text-center text-sm text-muted-foreground">Superintendente</p>
+        </div>
+      </section>
+
       {/* Partners */}
       <section className="container mx-auto px-4 py-16 md:py-20">
         <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground mb-10 text-center">Parcerias</h2>
