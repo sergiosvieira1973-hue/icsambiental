@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { lazy, Suspense } from "react";
 
 import Index from "./pages/Index";
+import Analytics from "./components/Analytics";
 import NotFound from "./pages/NotFound";
 
 const Services = lazy(() => import("./pages/Services"));
@@ -33,6 +34,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <Analytics />
         <Suspense fallback={<Loading />}>
           <Routes>
             <Route path="/" element={<Index />} />

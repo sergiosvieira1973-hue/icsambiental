@@ -12,7 +12,7 @@ const Privacy = () => {
       <section className="bg-background-alt border-b border-border">
         <div className="container mx-auto px-4 py-12 md:py-16">
           <h1 className="font-heading text-3xl md:text-4xl font-bold text-foreground mb-3">Política de Privacidade</h1>
-          <p className="text-muted-foreground">Última atualização: Fevereiro de 2025</p>
+          <p className="text-muted-foreground">Última atualização: Dezembro de 2026</p>
         </div>
       </section>
 
@@ -66,9 +66,9 @@ const Privacy = () => {
             Para exercer qualquer desses direitos, entre em contato pelo e-mail {EMAIL}.
           </p>
 
-          <h2 className="font-heading text-xl font-semibold text-foreground">6. Cookies</h2>
+          <h2 className="font-heading text-xl font-semibold text-foreground">6. Cookies e medição de visitas</h2>
           <p>
-            Este site pode utilizar cookies para melhorar a experiência de navegação. Cookies são pequenos arquivos armazenados no seu navegador que nos ajudam a entender como você usa o site.
+            Com o seu aceite no aviso exibido no site, usamos o Google Analytics para medir visitas por página e cliques em canais de contato, como WhatsApp e e-mail. Essa medição ajuda a entender quais serviços geram conversa e a melhorar o conteúdo. Não usamos essa medição para publicidade personalizada. Se você recusar, o Google Analytics não é carregado. Você pode apagar os dados do site no navegador para rever essa escolha.
           </p>
 
           <h2 className="font-heading text-xl font-semibold text-foreground">7. Alterações nesta política</h2>

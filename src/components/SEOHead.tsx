@@ -20,7 +20,7 @@ const DEFAULT_IMAGE = `${SITE_URL}/og-image.jpg`;
  */
 const SEOHead = ({ title, description, canonical, image, type = 'website', noindex = false, jsonLd }: SEOHeadProps) => {
   const { pathname } = useLocation();
-  const url = canonical ?? `${SITE_URL}${pathname === '/' ? '/' : pathname.replace(/\/$/, '')}`;
+  const url = canonical ?? `${SITE_URL}${pathname === '/' ? '/' : `${pathname.replace(/\/$/, '')}/`}`;
   const ogImage = image ? (image.startsWith('http') ? image : `${SITE_URL}${image}`) : DEFAULT_IMAGE;
   const jsonLdString = jsonLd ? JSON.stringify(jsonLd) : '';
 

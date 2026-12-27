@@ -29,7 +29,7 @@ const pages = [
 ];
 
 function render(page) {
-  const url = `${site}/${page.route}`;
+  const url = `${site}/${page.route}/`;
   return base
     .replace(/<title>.*?<\/title>/, `<title>${esc(page.seoTitle)}</title>`)
     .replace(/(<meta name="description" content=").*?(" \/>)/, `$1${esc(page.seoDescription)}$2`)
