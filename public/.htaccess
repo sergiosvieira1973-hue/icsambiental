@@ -14,11 +14,15 @@ RewriteRule ^ https://icsambiental.com.br%{REQUEST_URI} [L,R=301]
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^(.+)/$ /$1 [L,R=301]
 
-# Entrega arquivos e pastas que existem; o resto vai para o app React
+# Entrega arquivos e pastas pré renderizadas que existem
 RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^ - [L]
-RewriteRule ^ /index.html [L]
+
+# Rotas conhecidas do app React; endereço desconhecido recebe 404 real
+RewriteRule ^(servicos|artigos)(/[^/]+)?$ /index.html [L]
+RewriteRule ^(quem-somos|parcerias|noticias|contato|politica-de-privacidade|termos-de-uso)$ /index.html [L]
+ErrorDocument 404 /404.html
 
 # Compressão
 <IfModule mod_deflate.c>

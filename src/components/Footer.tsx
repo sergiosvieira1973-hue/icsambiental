@@ -9,7 +9,7 @@ const Footer = () => (
         <div>
           <h3 className="font-heading text-lg font-bold mb-4">ICS SERVIÇOS ESPECIALIZADOS</h3>
           <p className="text-sm text-primary-foreground/70 leading-relaxed">
-            Consultoria ambiental especializada em licenciamento, gestão de resíduos e compliance para empresas.
+            Consultoria em contratos de coleta urbana, gestão de resíduos, licenciamento, auditoria e ESG.
           </p>
         </div>
 
@@ -23,6 +23,9 @@ const Footer = () => (
               { to: '/artigos', label: 'Artigos' },
               { to: '/noticias', label: 'Notícias' },
               { to: '/contato', label: 'Contato' },
+              { to: '/servicos/diagnostico-contrato-limpeza-urbana', label: 'Diagnóstico de limpeza urbana' },
+              { to: '/servicos/custo-por-tonelada-coleta', label: 'Custo por tonelada' },
+              { to: '/servicos/pgrs', label: 'PGRS' },
             ].map(link => (
               <Link key={link.to} to={link.to} className="text-sm text-primary-foreground/70 hover:text-primary-foreground transition-colors">
                 {link.label}

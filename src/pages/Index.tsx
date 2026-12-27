@@ -9,7 +9,8 @@ import { partners } from '@/data/partners';
 import { WHATSAPP_URL } from '@/lib/constants';
 import heroBg from '@/assets/hero-bg.jpg';
 
-const featuredServices = services.filter(s => s.featured);
+const featuredSlugs = ['gestao-contratos-coleta','diagnostico-contrato-limpeza-urbana','pgrs','licenciamento-ambiental','auditorias-ambientais','consultoria-sustentabilidade-esg'];
+const featuredServices = featuredSlugs.map(slug => services.find(s => s.slug === slug)).filter((s): s is NonNullable<typeof s> => Boolean(s));
 
 const trustBullets = [
   { icon: Shield, text: 'Conformidade garantida com legislação ambiental vigente' },
@@ -48,22 +49,22 @@ const Index = () => {
   return (
     <Layout>
       <SEOHead
-        title="ICS Serviços Especializados | Consultoria Ambiental para Empresas no RJ"
-        description="Consultoria ambiental especializada em licenciamento, PGRS, gestão de resíduos e compliance ambiental para empresas no Rio de Janeiro. Solicite um orçamento."
+        title="Consultoria em Resíduos, Coleta Urbana e Licenciamento | ICS"
+        description="Consultoria em gestão de resíduos, contratos de coleta urbana, custo por tonelada, PGRS, licenciamento ambiental, auditoria e ESG. Fale com a ICS."
       />
       {/* Hero */}
       <section className="relative overflow-hidden">
         <div className="absolute inset-0">
-          <img src={heroBg} alt="Consultoria ambiental ICS Serviços Especializados" className="w-full h-full object-cover" loading="eager" />
+          <img src={heroBg} alt="Operação de coleta e gestão de resíduos atendida pela ICS Serviços Especializados" className="w-full h-full object-cover" loading="eager" />
           <div className="absolute inset-0 bg-foreground/80" />
         </div>
         <div className="relative container mx-auto px-4 py-24 md:py-32 lg:py-40">
           <div className="max-w-2xl">
             <h1 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold text-primary-foreground leading-tight mb-6">
-              Consultoria ambiental que resolve, do diagnóstico à licença na sua mão.
+              Resíduos, coleta urbana e licenciamento com leitura de operação e contrato.
             </h1>
             <p className="text-lg text-primary-foreground/80 mb-8 leading-relaxed">
-              Licenciamento, PGRS, gestão de resíduos e compliance ambiental para empresas que precisam de resultado, não de burocracia.
+              Diagnóstico de contrato de limpeza urbana, fiscalização de coleta, custo por tonelada, Plano de Gerenciamento de Resíduos Sólidos, licenciamento, auditoria e ESG para quem precisa decidir com número e evidência.
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
               <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
@@ -103,7 +104,7 @@ const Index = () => {
       <section className="container mx-auto px-4 py-16 md:py-20">
         <div className="text-center mb-12">
           <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground mb-3">Serviços em destaque</h2>
-          <p className="text-muted-foreground max-w-xl mx-auto">Soluções ambientais completas para manter sua empresa em conformidade.</p>
+          <p className="text-muted-foreground max-w-xl mx-auto">Contrato de coleta, resíduos, licenciamento e conformidade tratados como operação, não como papel solto.</p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {featuredServices.map(service => (
@@ -187,6 +188,49 @@ const Index = () => {
         </div>
       </section>
 
+
+      {/* Urban cleaning */}
+      <section className="container mx-auto px-4 py-16 md:py-20">
+        <div className="max-w-3xl mx-auto">
+          <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground mb-4 text-center">Limpeza urbana e contratos de coleta</h2>
+          <p className="text-muted-foreground leading-relaxed mb-6 text-center">Caminhão parado todo mundo vê. Rota mal desenhada, reserva curta e fiscalização fraca comem o contrato em silêncio. A ICS lê rota, equipe, frota, medição e custo para mostrar onde corrigir primeiro.</p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {[
+              { to: '/servicos/diagnostico-contrato-limpeza-urbana', label: 'Diagnóstico de contrato de limpeza urbana' },
+              { to: '/servicos/fiscalizacao-contrato-coleta', label: 'Fiscalização de contrato de coleta' },
+              { to: '/servicos/custo-por-tonelada-coleta', label: 'Custo por tonelada na coleta' },
+              { to: '/servicos/gestao-contratos-coleta', label: 'Gestão de contratos de coleta' },
+            ].map(item => (
+              <Link key={item.to} to={item.to} className="border border-border rounded-lg p-5 bg-card hover:shadow-md transition-shadow font-medium text-foreground flex items-center justify-between gap-3">
+                {item.label}<ArrowRight size={16} className="text-primary shrink-0" />
+              </Link>
+            ))}
+          </div>
+          <p className="text-sm text-muted-foreground mt-6 text-center">Leia também <Link to="/artigos/rota-mal-desenhada-custa-mais-caro" className="text-primary font-medium hover:underline">por que rota mal desenhada custa mais caro que caminhão parado</Link>.</p>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="bg-background-alt">
+        <div className="container mx-auto px-4 py-16 md:py-20">
+          <div className="max-w-3xl mx-auto">
+            <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground mb-8 text-center">Perguntas frequentes</h2>
+            <div className="space-y-4">
+              {[
+                { q: 'A ICS atende só o Rio de Janeiro?', a: 'A base é o Rio de Janeiro, RJ. Contratos de coleta, diagnósticos e projetos em outras regiões são avaliados conforme escopo, prazo e necessidade de campo.' },
+                { q: 'Vocês trabalham para prefeitura e para empresa operadora?', a: 'Sim. Para prefeitura, o foco é fiscalização, medição e qualidade do serviço. Para operadora, é rota, equipe, frota, custo e margem com evidência.' },
+                { q: 'Como começa um trabalho com a ICS?', a: 'Com uma conversa objetiva sobre o problema, leitura dos documentos existentes e proposta com escopo, entregas e prazo claros.' },
+              ].map(item => (
+                <div key={item.q} className="bg-card border border-border rounded-lg p-5">
+                  <h3 className="font-heading font-semibold text-foreground mb-2">{item.q}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{item.a}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Partners */}
       <section className="container mx-auto px-4 py-16 md:py-20">
         <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground mb-10 text-center">Parcerias</h2>
@@ -205,7 +249,7 @@ const Index = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
             <div>
               <h2 className="font-heading text-2xl md:text-3xl font-bold text-primary-foreground mb-4">
-                Precisa regularizar, licenciar ou organizar a gestão ambiental da sua empresa?
+                Precisa corrigir contrato de coleta, regularizar resíduos ou licenciar sua operação?
               </h2>
               <p className="text-primary-foreground/80 mb-6 leading-relaxed">
                 Fale com a ICS Serviços Especializados. Diagnóstico rápido, proposta clara e acompanhamento até o resultado.

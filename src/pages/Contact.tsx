@@ -17,8 +17,8 @@ const Contact = () => {
   return (
     <Layout>
       <SEOHead
-        title="Contato | ICS Serviços Especializados"
-        description="Entre em contato com a ICS Serviços Especializados para orçamentos de consultoria ambiental, licenciamento, PGRS e gestão de resíduos."
+        title="Contato e Orçamento | ICS Serviços Especializados"
+        description="Peça orçamento de diagnóstico de coleta urbana, fiscalização de contrato, custo por tonelada, PGRS, licenciamento, auditoria ou ESG."
       />
       <PageHero
         title="Contato"

@@ -24,7 +24,7 @@ const ServiceDetail = () => {
       serviceType: service.category,
       description: service.seoDescription,
       url,
-      areaServed: { '@type': 'State', name: 'Rio de Janeiro' },
+      areaServed: { '@type': 'Country', name: 'Brasil' },
       provider: { '@id': `${SITE_URL}/#empresa` },
     },
     {
@@ -172,6 +172,21 @@ const ServiceDetail = () => {
                       </div>
                     )}
                   </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+
+          {service.relatedSlugs && service.relatedSlugs.length > 0 && (
+            <section className="mb-10">
+              <h2 className="font-heading text-xl font-semibold text-foreground mb-4">Serviços relacionados</h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {service.relatedSlugs.map(slug => services.find(s => s.slug === slug)).filter(Boolean).map(related => (
+                  <Link key={related!.slug} to={`/servicos/${related!.slug}`} className="border border-border rounded-lg p-4 bg-card hover:shadow-md transition-shadow">
+                    <span className="font-medium text-foreground">{related!.title}</span>
+                    <span className="block text-sm text-muted-foreground mt-1">{related!.shortSummary}</span>
+                  </Link>
                 ))}
               </div>
             </section>

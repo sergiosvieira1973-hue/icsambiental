@@ -25,7 +25,7 @@ const ArticleDetail = () => {
           headline: article.title,
           description: article.seoDescription,
           datePublished: article.date,
-          author: { '@type': 'Organization', name: article.author },
+          author: article.author === 'Sergio Vieira' ? { '@type': 'Person', name: article.author, jobTitle: 'Gestor Ambiental e Gerente Operacional' } : { '@type': 'Organization', name: article.author },
           publisher: { '@id': 'https://icsambiental.com.br/#empresa' },
           keywords: article.tags.join(', '),
         }}
@@ -72,7 +72,15 @@ const ArticleDetail = () => {
                   </p>
                 );
               }
-              return <p key={i} className="text-muted-foreground leading-relaxed">{block}</p>;
+              const linkParts = block.split(/(\[[^\]]+\]\([^)]+\))/g);
+              return (
+                <p key={i} className="text-muted-foreground leading-relaxed">
+                  {linkParts.map((part, j) => {
+                    const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+                    return match ? <Link key={j} to={match[2]} className="text-primary font-medium hover:underline">{match[1]}</Link> : part;
+                  })}
+                </p>
+              );
             })}
           </div>
 

@@ -11,12 +11,12 @@ const Articles = () => {
   return (
     <Layout>
       <SEOHead
-        title="Artigos sobre Gestão Ambiental | ICS Serviços Especializados"
-        description="Artigos técnicos sobre licenciamento ambiental, PGRS, gestão de resíduos, compliance e legislação ambiental para empresas."
+        title="Artigos sobre Coleta Urbana, Resíduos e Licenciamento | ICS"
+        description="Artigos práticos sobre rota de coleta, custo por tonelada, contratos de limpeza urbana, resíduos, licenciamento e conformidade."
       />
       <PageHero
         title="Artigos"
-        description="Conteúdo técnico e prático sobre gestão ambiental, licenciamento e compliance."
+        description="Leitura de campo sobre coleta urbana, resíduos, contratos e licenciamento."
         image={heroArticles}
       />
 

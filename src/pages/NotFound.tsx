@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import Layout from "@/components/Layout";
 import SEOHead from "@/components/SEOHead";
+import { WHATSAPP_URL } from "@/lib/constants";
 
 const NotFound = () => (
   <Layout>
@@ -16,6 +17,7 @@ const NotFound = () => (
       <div className="flex flex-col sm:flex-row gap-3 justify-center">
         <Link to="/"><Button size="lg">Voltar ao início</Button></Link>
         <Link to="/servicos"><Button size="lg" variant="outline">Ver serviços</Button></Link>
+        <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer"><Button size="lg" variant="secondary">Falar no WhatsApp</Button></a>
       </div>
     </section>
   </Layout>

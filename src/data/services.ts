@@ -15,6 +15,7 @@ export interface Service {
   featured: boolean;
   seoTitle: string;
   seoDescription: string;
+  relatedSlugs?: string[];
 }
 
 export const categories = [
@@ -23,6 +24,7 @@ export const categories = [
   'Resíduos Sólidos e Saúde',
   'Gestão Operacional e Contratos',
   'Treinamentos e Educação',
+  'Sustentabilidade e ESG',
 ];
 
 export const services: Service[] = [
@@ -72,6 +74,7 @@ export const services: Service[] = [
     featured: true,
     seoTitle: 'PGRS, Plano de Gerenciamento de Resíduos Sólidos | ICS Serviços Especializados',
     seoDescription: 'Elaboração completa de PGRS conforme a PNRS. Diagnóstico, classificação de resíduos e plano operacional. Solicite orçamento.',
+    relatedSlugs: ['gestao-residuos','auditorias-ambientais','consultoria-sustentabilidade-esg'],
   },
   {
     title: 'PGRSS, Plano de Gerenciamento de Resíduos de Serviços de Saúde',
@@ -473,5 +476,181 @@ export const services: Service[] = [
     featured: true,
     seoTitle: 'Gestão de Contratos de Coleta de Resíduos Urbanos | ICS Serviços Especializados',
     seoDescription: 'Supervisão técnica de contratos de coleta de resíduos urbanos. Indicadores, auditorias e relatórios.',
+    relatedSlugs: ['diagnostico-contrato-limpeza-urbana','fiscalizacao-contrato-coleta','custo-por-tonelada-coleta'],
+  },
+
+  {
+    title: 'Diagnóstico de Contrato de Limpeza Urbana',
+    slug: 'diagnostico-contrato-limpeza-urbana',
+    category: 'Gestão Operacional e Contratos',
+    shortSummary: 'Leitura técnica da rota, da equipe, da frota, da fiscalização e do custo para mostrar onde o contrato de limpeza urbana perde tempo, margem e qualidade.',
+    icon: 'SearchCheck',
+    problemSolved: [
+      'A coleta acontece, mas o custo sobe, a reclamação aumenta e ninguém consegue separar problema de preço, rota, equipe, frota ou fiscalização.',
+      'Sem diagnóstico de campo, a discussão vira opinião e o contrato continua pagando quilômetro, hora e reserva mal dimensionados.',
+    ],
+    description: [
+      'A ICS analisa o contrato e a operação real. Rota, setor, sequência, deslocamento, espera, retorno, dimensionamento de equipe, reserva técnica, disponibilidade de frota, medição e evidências de fiscalização entram na mesma leitura.',
+      'O resultado é um plano de correção priorizado, com responsáveis, prazos sugeridos e indicadores para acompanhar se a mudança saiu do papel.',
+    ],
+    targetAudience: 'Prefeituras, autarquias de limpeza urbana, concessionárias e empresas operadoras de coleta de resíduos.',
+    deliverables: ['Mapa dos principais pontos de perda operacional e contratual','Leitura de rota, quilômetro por tonelada e tempo produtivo da jornada','Análise de equipe, reserva técnica e disponibilidade de frota','Revisão de medição, fiscalização e evidências','Plano de correção priorizado por impacto e facilidade de execução','Indicadores para acompanhamento mensal'],
+    steps: ['Leitura do contrato, anexos e medições recentes','Entrevistas com operação, fiscalização e gestão','Acompanhamento de campo em rotas selecionadas','Consolidação dos números e das evidências','Apresentação do diagnóstico e do plano de correção'],
+    requiredDocuments: ['Contrato vigente e anexos','Mapas ou descrições dos setores e rotas','Medições e relatórios recentes','Dados de frota, equipe e tonelagem, quando disponíveis'],
+    typicalTimeline: 'Escopo e prazo definidos após leitura inicial do contrato e da operação',
+    faq: [
+      { q: 'O diagnóstico serve para prefeitura e para empresa operadora?', a: 'Sim. Para a prefeitura, ele mostra onde fiscalizar e cobrar. Para a operadora, mostra onde a operação perde margem e confiabilidade.' },
+      { q: 'Vocês prometem economia?', a: 'Não prometemos percentual sem conhecer a operação. O diagnóstico mostra onde está a perda, o que pode ser corrigido e como medir o resultado.' },
+      { q: 'Precisa parar a coleta para diagnosticar?', a: 'Não. O trabalho acompanha a operação normal, porque é nela que aparecem rota, espera, retorno e falta de reserva.' },
+    ],
+    featured: true,
+    seoTitle: 'Diagnóstico de Contrato de Limpeza Urbana | ICS Serviços Especializados',
+    seoDescription: 'Diagnóstico técnico de contrato de limpeza urbana com análise de rota, equipe, frota, fiscalização e custo por tonelada. Fale com a ICS.',
+    relatedSlugs: ['gestao-contratos-coleta','fiscalizacao-contrato-coleta','custo-por-tonelada-coleta'],
+  },
+  {
+    title: 'Fiscalização de Contrato de Coleta de Resíduos',
+    slug: 'fiscalizacao-contrato-coleta',
+    category: 'Gestão Operacional e Contratos',
+    shortSummary: 'Fiscalização técnica com evidência de campo, indicadores e medição conferida para o contrato de coleta entregar rua limpa e conta defensável.',
+    icon: 'ClipboardCheck',
+    problemSolved: [
+      'Fiscal que só assina medição confirma o que a empresa apresenta e não protege nem a prefeitura nem a operação bem feita.',
+      'Sem registro de rota, equipe, frota, ocorrência e tonelagem, desconto, glosa e cobrança viram discussão sem prova.',
+    ],
+    description: [
+      'A ICS estrutura e apoia a fiscalização do contrato de coleta, com plano de verificação, rotina de campo, critérios de aceite, registro de não conformidades e leitura da medição.',
+      'O trabalho separa fato de impressão. O que foi executado, o que faltou, o impacto na rua e o reflexo contratual aparecem em relatório claro para decisão.',
+    ],
+    targetAudience: 'Prefeituras, órgãos de limpeza urbana, concessionárias e gestores responsáveis por contratos de coleta.',
+    deliverables: ['Plano de fiscalização por serviço, setor e frequência','Critérios e formulários de verificação em campo','Registro fotográfico e de ocorrências com rastreabilidade','Conferência de medição e apontamento de divergências','Relatórios periódicos com indicadores e recomendações','Apoio técnico em reuniões de acompanhamento do contrato'],
+    steps: ['Leitura do contrato, termo de referência e critérios de medição','Definição dos indicadores e da rotina de fiscalização','Verificações de campo programadas e por amostragem','Consolidação de evidências e divergências','Relatório e reunião de acompanhamento'],
+    requiredDocuments: ['Contrato, anexos e termo de referência','Ordens de serviço e medições recentes','Relatórios de fiscalização existentes, quando houver'],
+    typicalTimeline: 'Implantação e rotina definidos conforme porte do contrato e frequência de fiscalização',
+    faq: [
+      { q: 'Fiscalização é só apontar erro da empresa?', a: 'Não. Fiscalização boa também protege a operação correta, porque registra execução, ocorrência e condição real da rua.' },
+      { q: 'Vocês conferem a medição?', a: 'Sim. A medição é confrontada com contrato, evidência de campo, tonelagem e serviço efetivamente executado.' },
+      { q: 'O relatório serve para aplicar desconto ou glosa?', a: 'Ele organiza evidência e critério contratual para a decisão do gestor. A aplicação formal continua sendo ato da administração ou da contratante.' },
+    ],
+    featured: false,
+    seoTitle: 'Fiscalização de Contrato de Coleta de Resíduos | ICS',
+    seoDescription: 'Fiscalização técnica de contrato de coleta com evidência de campo, indicadores, conferência de medição e relatórios para decisão.',
+    relatedSlugs: ['gestao-contratos-coleta','diagnostico-contrato-limpeza-urbana','custo-por-tonelada-coleta'],
+  },
+  {
+    title: 'Custo por Tonelada na Coleta de Resíduos',
+    slug: 'custo-por-tonelada-coleta',
+    category: 'Gestão Operacional e Contratos',
+    shortSummary: 'Leitura do custo por tonelada por rota e setor, ligando quilômetro, hora de equipe, frota, manutenção e tonelagem coletada.',
+    icon: 'Calculator',
+    problemSolved: [
+      'Custo por tonelada calculado só pela média do contrato esconde rota cara, setor mal desenhado e caminhão rodando sem coletar.',
+      'Sem abrir o número, reajuste, reequilíbrio e corte de custo são discutidos no escuro.',
+    ],
+    description: [
+      'A ICS abre o custo por tonelada nos componentes que a operação controla. Quilômetro por tonelada, tempo de coleta, deslocamento, espera, retorno, equipe, reserva, combustível, manutenção, disponibilidade de frota e destinação entram na leitura.',
+      'O objetivo não é produzir uma planilha bonita. É mostrar qual rota, setor ou decisão está encarecendo a tonelada e o que corrigir primeiro.',
+    ],
+    targetAudience: 'Empresas de coleta, concessionárias, prefeituras e gestores de contratos de limpeza urbana.',
+    deliverables: ['Custo por tonelada do contrato e por setor ou rota, conforme dados disponíveis','Quilômetro rodado por tonelada coletada','Tempo produtivo e improdutivo da jornada','Leitura de equipe, reserva técnica e hora extra','Leitura de frota, manutenção e disponibilidade','Plano de correção priorizado e indicadores de acompanhamento'],
+    steps: ['Levantamento de tonelagem, rotas, equipe, frota e custos','Conferência dos dados com a operação de campo','Abertura do custo por tonelada e por setor','Identificação das rotas e decisões que encarecem a operação','Apresentação do plano de correção'],
+    requiredDocuments: ['Tonelagem por período e, se houver, por rota ou setor','Dados de frota, combustível e manutenção','Escala e dimensionamento das equipes','Contrato e critérios de remuneração'],
+    typicalTimeline: 'Escopo e prazo definidos conforme qualidade e disponibilidade dos dados',
+    faq: [
+      { q: 'Como se calcula o custo por tonelada?', a: 'Somam se os custos da operação no período e divide se pela tonelagem coletada. A leitura útil abre esse total por rota, setor, quilômetro, equipe e frota.' },
+      { q: 'E se a empresa não tiver dado por rota?', a: 'Começamos pelo dado existente e definimos a coleta mínima de campo para separar setor e rota sem travar a operação.' },
+      { q: 'Custo por tonelada baixo sempre é bom?', a: 'Não. Custo baixo com rua suja, equipe incompleta e frota sem manutenção pode ser economia falsa e passivo contratual.' },
+    ],
+    featured: false,
+    seoTitle: 'Custo por Tonelada na Coleta de Resíduos | ICS',
+    seoDescription: 'Análise de custo por tonelada por rota e setor, com quilômetro, equipe, frota e manutenção para corrigir contrato de coleta.',
+    relatedSlugs: ['diagnostico-contrato-limpeza-urbana','gestao-contratos-coleta','fiscalizacao-contrato-coleta'],
+  },
+  {
+    title: 'Licenciamento Ambiental para Empresas',
+    slug: 'licenciamento-ambiental',
+    category: 'Licenciamento Ambiental',
+    shortSummary: 'Estratégia, estudos, protocolo e acompanhamento do licenciamento ambiental, da viabilidade à licença de operação e suas condicionantes.',
+    icon: 'FileCheck2',
+    problemSolved: [
+      'Empresa que protocola sem estratégia recebe exigência, perde prazo e descobre tarde que o estudo não responde ao órgão ambiental.',
+      'Licença emitida sem gestão de condicionantes vira risco na renovação e na fiscalização.',
+    ],
+    description: [
+      'A ICS avalia o empreendimento, o enquadramento e o caminho de licenciamento, organiza documentos e estudos, protocola e acompanha exigências até a emissão.',
+      'Depois da licença, apoiamos a organização das condicionantes e dos prazos para a operação não depender de memória ou planilha solta.',
+    ],
+    targetAudience: 'Indústrias, obras, logística, energia, serviços e empreendimentos que precisam licenciar, regularizar ou renovar licença ambiental.',
+    deliverables: ['Análise de enquadramento e estratégia de licenciamento','Lista de documentos e estudos necessários','Elaboração ou coordenação dos estudos aplicáveis','Protocolo e acompanhamento de exigências','Organização de condicionantes, prazos e evidências'],
+    steps: ['Diagnóstico do empreendimento e da situação atual','Definição do caminho de licenciamento','Preparação documental e técnica','Protocolo e acompanhamento junto ao órgão','Entrega e organização das condicionantes'],
+    requiredDocuments: ['Documentos da empresa e do empreendimento','Descrição da atividade, área e processos','Licenças e estudos anteriores, quando houver','Documentos do imóvel e certidões aplicáveis'],
+    typicalTimeline: 'Depende do órgão, da atividade e dos estudos exigidos',
+    faq: [
+      { q: 'Toda empresa precisa de licença ambiental?', a: 'Depende da atividade, do porte e da legislação aplicável. A primeira etapa é confirmar o enquadramento antes de gastar com estudo errado.' },
+      { q: 'Vocês atendem licença prévia, simplificada e de operação?', a: 'Sim. Temos páginas específicas para licença prévia, licença simplificada e licença de operação, além dos estudos de apoio.' },
+      { q: 'A ICS acompanha condicionantes depois da emissão?', a: 'Sim. Organizamos prazos, responsáveis e evidências para reduzir risco de descumprimento.' },
+    ],
+    featured: true,
+    seoTitle: 'Licenciamento Ambiental para Empresas | ICS Serviços Especializados',
+    seoDescription: 'Licenciamento ambiental com estratégia, estudos, protocolo, acompanhamento de exigências e gestão de condicionantes para empresas.',
+    relatedSlugs: ['licenca-previa','licenca-simplificada','licenca-operacao'],
+  },
+  {
+    title: 'Auditorias Ambientais',
+    slug: 'auditorias-ambientais',
+    category: 'Estudos e Relatórios Ambientais',
+    shortSummary: 'Auditoria de conformidade, documentos, resíduos, condicionantes e operação para encontrar risco antes da fiscalização encontrar.',
+    icon: 'ClipboardList',
+    problemSolved: [
+      'Documento vencido, condicionante sem evidência e resíduo sem rastreabilidade costumam aparecer na fiscalização, na auditoria do cliente ou na renovação da licença.',
+      'Sem uma leitura independente, a empresa confunde rotina conhecida com conformidade comprovada.',
+    ],
+    description: [
+      'A ICS audita licenças, condicionantes, planos, contratos de resíduos, manifestos, certificados, treinamentos e práticas de campo, conforme o escopo contratado.',
+      'A entrega separa conformidade, não conformidade, risco e ação corretiva, com prioridade e evidência para a gestão decidir.',
+    ],
+    targetAudience: 'Empresas licenciadas, indústrias, logística, saúde, obras e operações que precisam comprovar conformidade ambiental.',
+    deliverables: ['Plano de auditoria e critérios de verificação','Análise documental e de campo','Matriz de conformidades, não conformidades e riscos','Plano de ação corretiva priorizado','Relatório técnico para gestão e acompanhamento'],
+    steps: ['Definição de escopo e critérios','Levantamento e análise de documentos','Verificação de campo, quando aplicável','Classificação de achados e riscos','Apresentação do relatório e do plano de ação'],
+    requiredDocuments: ['Licenças e condicionantes vigentes','Planos ambientais aplicáveis','Contratos e documentos de resíduos','Registros de treinamento e monitoramento, quando houver'],
+    typicalTimeline: 'Escopo e prazo definidos conforme tamanho da operação e documentos a auditar',
+    faq: [
+      { q: 'Auditoria ambiental é igual a fiscalização?', a: 'Não. A auditoria é uma verificação técnica contratada para encontrar e corrigir riscos antes de uma fiscalização ou auditoria externa.' },
+      { q: 'Vocês auditam resíduos e condicionantes?', a: 'Sim, conforme escopo. Licença, condicionantes, plano de resíduos, transportadores, destinadores e evidências podem entrar na verificação.' },
+      { q: 'A entrega inclui plano de correção?', a: 'Sim. Cada achado relevante recebe ação sugerida, prioridade e evidência necessária para comprovar a correção.' },
+    ],
+    featured: true,
+    seoTitle: 'Auditorias Ambientais e Conformidade | ICS Serviços Especializados',
+    seoDescription: 'Auditoria ambiental de licenças, condicionantes, resíduos e operação, com matriz de riscos e plano de ação corretiva.',
+    relatedSlugs: ['licenciamento-ambiental','pgrs','consultoria-sustentabilidade-esg'],
+  },
+  {
+    title: 'Consultoria em Sustentabilidade e ESG',
+    slug: 'consultoria-sustentabilidade-esg',
+    category: 'Sustentabilidade e ESG',
+    shortSummary: 'Sustentabilidade com pé na operação. Diagnóstico, indicadores, resíduos, conformidade e plano de ação sem relatório vazio.',
+    icon: 'Sprout',
+    problemSolved: [
+      'ESG tratado só como comunicação não sustenta auditoria, cliente exigente nem decisão de investimento.',
+      'Sem indicador e responsável, meta ambiental vira frase bonita e ninguém sabe se a operação melhorou.',
+    ],
+    description: [
+      'A ICS conecta sustentabilidade à operação real da empresa. Resíduos, licenciamento, conformidade, uso de recursos, treinamentos e indicadores entram em um plano com responsáveis e prazos.',
+      'O trabalho pode começar por diagnóstico e priorização, para a empresa investir primeiro onde há risco, custo ou ganho operacional claro.',
+    ],
+    targetAudience: 'Empresas que precisam organizar agenda ESG, responder clientes e auditorias ou transformar conformidade ambiental em gestão.',
+    deliverables: ['Diagnóstico de práticas, riscos e lacunas','Mapa de temas materiais para a operação','Indicadores ambientais e rotina de acompanhamento','Plano de ação com responsáveis e prazos','Apoio a relatórios e evidências, conforme escopo'],
+    steps: ['Leitura da operação e dos documentos existentes','Entrevistas e definição de prioridades','Construção de indicadores e plano de ação','Acompanhamento da implantação','Revisão de resultados e próximos ciclos'],
+    requiredDocuments: ['Licenças, planos e relatórios existentes','Dados de resíduos, água, energia e operação, quando disponíveis','Políticas e compromissos já assumidos pela empresa'],
+    typicalTimeline: 'Escopo definido após diagnóstico inicial e prioridades da empresa',
+    faq: [
+      { q: 'ESG é só para empresa grande?', a: 'Não. Empresa menor também responde cliente, banco, seguradora e fiscalização. O escopo precisa caber na realidade dela.' },
+      { q: 'Vocês fazem só relatório ESG?', a: 'Não. Relatório sem dado e sem ação não resolve. Começamos por diagnóstico, indicador e plano executável.' },
+      { q: 'Resíduos entram na consultoria ESG?', a: 'Sim. Geração, segregação, destinação, rastreabilidade e custo de resíduos são parte prática da agenda ambiental.' },
+    ],
+    featured: true,
+    seoTitle: 'Consultoria em Sustentabilidade e ESG | ICS Serviços Especializados',
+    seoDescription: 'Consultoria ESG ligada à operação, com diagnóstico, indicadores, resíduos, conformidade e plano de ação para empresas.',
+    relatedSlugs: ['auditorias-ambientais','pgrs','gestao-residuos'],
   },
 ];

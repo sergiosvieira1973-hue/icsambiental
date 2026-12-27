@@ -23,12 +23,12 @@ const Services = () => {
   return (
     <Layout>
       <SEOHead
-        title="Serviços de Consultoria Ambiental | ICS Serviços Especializados"
-        description="Licenciamento ambiental, PGRS, PGRSS, relatórios ambientais, gestão de resíduos e treinamentos para empresas. Conheça todos os serviços da ICS."
+        title="Serviços em Resíduos, Coleta Urbana e Licenciamento | ICS"
+        description="Diagnóstico e fiscalização de contratos de coleta, custo por tonelada, PGRS, licenciamento ambiental, auditoria, ESG e gestão de resíduos."
       />
       <PageHero
         title="Serviços"
-        description="Soluções completas em consultoria ambiental, do licenciamento à gestão operacional."
+        description="Do contrato de coleta ao licenciamento, cada serviço com problema, método, entregas e perguntas frequentes."
         image={heroServices}
       >
         <div className="flex flex-col sm:flex-row gap-4 mt-8 mb-6">

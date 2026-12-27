@@ -6,17 +6,18 @@ import SEOHead from '@/components/SEOHead';
 import { WHATSAPP_URL } from '@/lib/constants';
 import { MessageCircle } from 'lucide-react';
 import heroAbout from '@/assets/hero-about.jpg';
+import sergioVieira from '@/assets/sergio-vieira.jpg';
 
 const About = () => {
   return (
     <Layout>
       <SEOHead
-        title="Quem Somos | ICS Serviços Especializados"
-        description="Conheça a ICS Serviços Especializados, consultoria ambiental com foco em licenciamento, gestão de resíduos e compliance para empresas no Rio de Janeiro."
+        title="Quem Somos, Sergio Vieira e a ICS Serviços Especializados"
+        description="Conheça Sergio Vieira e a ICS, consultoria em contratos de coleta urbana, gestão de resíduos, licenciamento, auditoria e ESG."
       />
       <PageHero
         title="Quem somos"
-        description="Consultoria ambiental com foco em resultado para empresas."
+        description="Experiência de campo em limpeza urbana, resíduos e contratos, com método e evidência."
         image={heroAbout}
       />
 
@@ -33,6 +34,20 @@ const About = () => {
               Acreditamos que consultoria ambiental de qualidade se mede pelo resultado, licença emitida, plano aprovado, operação regularizada. É isso que entregamos.
             </p>
           </div>
+
+
+          <section className="border border-border rounded-lg p-6 md:p-8 bg-card">
+            <div className="flex flex-col sm:flex-row gap-6">
+              <img src={sergioVieira} alt="Sergio Vieira, gestor ambiental e gerente operacional" className="w-40 h-48 object-cover rounded-lg shrink-0" loading="lazy" />
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-primary mb-2">À frente da ICS</p>
+                <h2 className="font-heading text-2xl font-bold text-foreground mb-2">Sergio Vieira</h2>
+                <p className="font-medium text-foreground mb-3">Gestor Ambiental e Gerente Operacional</p>
+                <p className="text-sm text-muted-foreground leading-relaxed mb-3">Sergio atua com limpeza urbana, coleta de resíduos sólidos e gestão de contratos municipais, com experiência em operações no Rio de Janeiro, em São Paulo e na Paraíba. O trabalho une leitura de rota, equipe, frota, fiscalização, medição e custo por tonelada.</p>
+                <p className="text-sm text-muted-foreground leading-relaxed">Formação em Gestão Ambiental, pós graduação em Auditoria e Perícia Ambiental e formação técnica em Segurança do Trabalho. Na ICS, essa experiência de campo sustenta diagnósticos, fiscalização de contratos, gestão de resíduos, licenciamento, auditorias e agenda ESG ligada à operação.</p>
+              </div>
+            </div>
+          </section>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="border border-border rounded-lg p-6">
@@ -82,7 +97,7 @@ const About = () => {
               <h2 className="font-heading text-lg font-semibold text-foreground">Área de atuação</h2>
             </div>
             <p className="text-sm text-muted-foreground">
-              Rio de Janeiro, RJ
+              Base no Rio de Janeiro, RJ. Projetos em outras regiões do Brasil são avaliados conforme escopo e necessidade de campo.
             </p>
           </div>
 
