@@ -6,7 +6,7 @@ import Layout from '@/components/Layout';
 import ContactForm from '@/components/ContactForm';
 import SEOHead from '@/components/SEOHead';
 import { services } from '@/data/services';
-import { SITE_URL, WHATSAPP_URL } from '@/lib/constants';
+import { SITE_URL, whatsappServiceUrl } from '@/lib/constants';
 
 const ServiceDetail = () => {
   const { slug } = useParams();
@@ -201,7 +201,7 @@ const ServiceDetail = () => {
               Fale conosco para um diagnóstico rápido e uma proposta sob medida.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 mb-8">
-              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+              <a href={whatsappServiceUrl(service.title)} target="_blank" rel="noopener noreferrer">
                 <Button size="lg" variant="secondary" className="gap-2 w-full sm:w-auto">
                   <MessageCircle size={18} />
                   WhatsApp
