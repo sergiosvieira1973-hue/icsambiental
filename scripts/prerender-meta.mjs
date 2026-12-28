@@ -37,7 +37,7 @@ function render(page) {
     .replace(/(<meta property="og:title" content=").*?(" \/>)/, `$1${esc(page.seoTitle)}$2`)
     .replace(/(<meta property="og:description" content=").*?(" \/>)/, `$1${esc(page.seoDescription)}$2`)
     .replace(/(<meta property="og:url" content=").*?(" \/>)/, `$1${url}$2`)
-    .replace(/<noscript>[\s\S]*?<\/noscript>/, `<noscript><h1>${esc(page.title)}</h1><p>${esc(page.seoDescription)}</p><p>WhatsApp (21) 99362-7669 · contato@icsambiental.com.br</p><p><a href="/">Início</a> · <a href="/servicos">Serviços</a> · <a href="/quem-somos">Quem somos</a> · <a href="/contato">Contato</a></p></noscript>`);
+    .replace(/<noscript>[\s\S]*?<\/noscript>/, `<noscript><h1>${esc(page.title)}</h1><p>${esc(page.seoDescription)}</p><p>ICS EMPREENDIMENTOS LTDA · CNPJ 52.450.033/0001-37 · Rio de Janeiro, RJ</p><p>WhatsApp +55 21 99362-7669 · contato@icsambiental.com.br</p><p><a href="/">Início</a> · <a href="/servicos">Serviços</a> · <a href="/quem-somos">Quem somos</a> · <a href="/contato">Contato</a></p></noscript>`);
 }
 
 for (const page of pages) {

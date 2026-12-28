@@ -19,7 +19,7 @@ const Terms = () => {
       <section className="container mx-auto px-4 py-10">
         <div className="max-w-3xl mx-auto prose-custom space-y-6 text-muted-foreground leading-relaxed">
           <p>
-            Ao acessar e utilizar o site da ICS Serviços Especializados, você concorda com os termos e condições descritos abaixo. Caso não concorde com algum dos termos, recomendamos que não utilize o site.
+            Ao acessar e utilizar o site da ICS EMPREENDIMENTOS LTDA, CNPJ 52.450.033/0001-37, que atua como ICS Serviços Especializados, você concorda com os termos e condições descritos abaixo. Caso não concorde com algum dos termos, recomendamos que não utilize o site.
           </p>
 
           <h2 className="font-heading text-xl font-semibold text-foreground">1. Uso do site</h2>

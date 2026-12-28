@@ -4,7 +4,7 @@ import Layout from '@/components/Layout';
 import PageHero from '@/components/PageHero';
 import ContactForm from '@/components/ContactForm';
 import SEOHead from '@/components/SEOHead';
-import { WHATSAPP_URL, WHATSAPP_MESSAGE, EMAIL, PHONE_DISPLAY } from '@/lib/constants';
+import { BUSINESS_HOURS, CNPJ, WHATSAPP_URL, WHATSAPP_MESSAGE, EMAIL, LEGAL_NAME, PHONE_DISPLAY } from '@/lib/constants';
 import { toast } from '@/hooks/use-toast';
 import heroContact from '@/assets/hero-contact.jpg';
 
@@ -58,10 +58,20 @@ const Contact = () => {
               </a>
             </div>
 
+            <div>
+              <h2 className="font-heading text-xl font-semibold text-foreground mb-4">Dados da empresa</h2>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                {LEGAL_NAME}<br />
+                CNPJ {CNPJ}<br />
+                Rio de Janeiro, RJ<br />
+                Registro profissional CREA-RJ e CREA-SP
+              </p>
+            </div>
+
             <div className="bg-secondary border border-border rounded-lg p-5">
               <h3 className="font-heading text-base font-semibold text-foreground mb-2">Horário de atendimento</h3>
               <p className="text-sm text-muted-foreground">
-                Segunda a sexta, das 8h às 18h.<br />
+                {BUSINESS_HOURS}<br />
                 Mensagens fora do horário serão respondidas no próximo dia útil.
               </p>
             </div>

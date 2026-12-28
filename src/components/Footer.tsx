@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Mail, Phone, MapPin } from 'lucide-react';
-import { EMAIL, PHONE_DISPLAY, WHATSAPP_URL } from '@/lib/constants';
+import { CNPJ, EMAIL, LEGAL_NAME, PHONE_DISPLAY, WHATSAPP_URL } from '@/lib/constants';
 
 const Footer = () => (
   <footer className="bg-foreground text-primary-foreground">
@@ -10,6 +10,9 @@ const Footer = () => (
           <h3 className="font-heading text-lg font-bold mb-4">ICS SERVIÇOS ESPECIALIZADOS</h3>
           <p className="text-sm text-primary-foreground/70 leading-relaxed">
             Consultoria em contratos de coleta urbana, gestão de resíduos, licenciamento, auditoria e ESG.
+          </p>
+          <p className="text-xs text-primary-foreground/60 leading-relaxed mt-4">
+            {LEGAL_NAME}<br />CNPJ {CNPJ}
           </p>
         </div>
 
@@ -67,7 +70,7 @@ const Footer = () => (
 
       <div className="border-t border-primary-foreground/10 mt-8 pt-8 text-center">
         <p className="text-xs text-primary-foreground/50">
-          © {new Date().getFullYear()} ICS Serviços Especializados. Todos os direitos reservados.
+          © {new Date().getFullYear()} {LEGAL_NAME}. Todos os direitos reservados.
         </p>
       </div>
     </div>
