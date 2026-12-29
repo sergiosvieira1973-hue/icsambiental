@@ -7,6 +7,8 @@ export interface Service {
   problemSolved: string[];
   description: string[];
   targetAudience?: string;
+  notFor?: string;
+  exclusions?: string[];
   deliverables: string[];
   steps: string[];
   requiredDocuments: string[];
@@ -490,18 +492,22 @@ export const services: Service[] = [
       'Sem diagnóstico de campo, a discussão vira opinião e o contrato continua pagando quilômetro, hora e reserva mal dimensionados.',
     ],
     description: [
-      'A ICS analisa o contrato e a operação real. Rota, setor, sequência, deslocamento, espera, retorno, dimensionamento de equipe, reserva técnica, disponibilidade de frota, medição e evidências de fiscalização entram na mesma leitura.',
-      'O resultado é um plano de correção priorizado, com responsáveis, prazos sugeridos e indicadores para acompanhar se a mudança saiu do papel.',
+      'Em até 30 dias, a ICS analisa um contrato e a operação real dele. Rota, setor, sequência, deslocamento, espera, retorno, dimensionamento de equipe, reserva técnica, disponibilidade de frota, medição e evidências de fiscalização entram na mesma leitura.',
+      'O trabalho começa com uma conversa curta para entender o problema e confirmar se o diagnóstico cabe no caso. Depois vêm a leitura dos documentos, as entrevistas e o acompanhamento de campo em rotas selecionadas, sem parar a coleta.',
+      'O resultado é um plano de correção priorizado, com responsáveis, prazos sugeridos e indicadores para acompanhar se a mudança saiu do papel. Diagnóstico bom não promete milagre. Ele mostra onde está a perda, o que corrigir primeiro e como provar que melhorou.',
     ],
-    targetAudience: 'Prefeituras, autarquias de limpeza urbana, concessionárias e empresas operadoras de coleta de resíduos.',
+    targetAudience: 'Prefeituras, autarquias de limpeza urbana, concessionárias e empresas operadoras de coleta que já têm contrato em execução e sentem custo subindo, reclamação aumentando ou medição difícil de defender.',
+    notFor: 'Quem procura só um laudo rápido para justificar decisão já tomada, quem quer garantia de economia antes de abrir a operação ou quem não pode dar acesso a documentos, pessoas e campo. Sem acesso, qualquer diagnóstico vira opinião.',
+    exclusions: ['Implantação das correções e gestão diária da operação','Parecer jurídico sobre o contrato','Auditoria contábil ou financeira da empresa','Garantia de economia, de reequilíbrio ou de resultado em licitação','Diagnóstico de vários contratos ao mesmo tempo dentro do mesmo escopo'],
     deliverables: ['Mapa dos principais pontos de perda operacional e contratual','Leitura de rota, quilômetro por tonelada e tempo produtivo da jornada','Análise de equipe, reserva técnica e disponibilidade de frota','Revisão de medição, fiscalização e evidências','Plano de correção priorizado por impacto e facilidade de execução','Indicadores para acompanhamento mensal'],
-    steps: ['Leitura do contrato, anexos e medições recentes','Entrevistas com operação, fiscalização e gestão','Acompanhamento de campo em rotas selecionadas','Consolidação dos números e das evidências','Apresentação do diagnóstico e do plano de correção'],
-    requiredDocuments: ['Contrato vigente e anexos','Mapas ou descrições dos setores e rotas','Medições e relatórios recentes','Dados de frota, equipe e tonelagem, quando disponíveis'],
-    typicalTimeline: 'Escopo e prazo definidos após leitura inicial do contrato e da operação',
+    steps: ['Conversa curta para entender o problema e confirmar o encaixe','Leitura do contrato, anexos e medições recentes','Entrevistas com operação, fiscalização e gestão','Acompanhamento de campo em rotas selecionadas','Consolidação dos números e das evidências','Apresentação do diagnóstico e do plano de correção'],
+    requiredDocuments: ['Contrato vigente e anexos','Mapas ou descrições dos setores e rotas','Medições e relatórios recentes','Dados de frota, equipe e tonelagem, quando disponíveis','Acesso às pessoas da operação e da fiscalização para entrevistas curtas','Autorização para acompanhar rotas selecionadas em campo'],
+    typicalTimeline: 'Até 30 dias contados a partir da entrega dos documentos e da liberação do acesso ao campo. Contrato maior ou com vários serviços pode pedir escopo próprio, definido antes de começar.',
     faq: [
       { q: 'O diagnóstico serve para prefeitura e para empresa operadora?', a: 'Sim. Para a prefeitura, ele mostra onde fiscalizar e cobrar. Para a operadora, mostra onde a operação perde margem e confiabilidade.' },
       { q: 'Vocês prometem economia?', a: 'Não prometemos percentual sem conhecer a operação. O diagnóstico mostra onde está a perda, o que pode ser corrigido e como medir o resultado.' },
       { q: 'Precisa parar a coleta para diagnosticar?', a: 'Não. O trabalho acompanha a operação normal, porque é nela que aparecem rota, espera, retorno e falta de reserva.' },
+      { q: 'Como começa?', a: 'Pelo WhatsApp, contando qual é o contrato, qual problema aparece primeiro e o que você já tem de documento. Se o caso não couber no diagnóstico, dizemos isso na conversa, sem vender o que não resolve.' },
     ],
     featured: true,
     seoTitle: 'Diagnóstico de Contrato de Limpeza Urbana | ICS Serviços Especializados',

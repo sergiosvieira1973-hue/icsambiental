@@ -93,8 +93,14 @@ const ServiceDetail = () => {
             ))}
             {service.targetAudience && (
               <div className="bg-secondary rounded-lg p-4 mt-4">
-                <p className="text-sm font-medium text-foreground">Para quem é:</p>
+                <p className="text-sm font-medium text-foreground">Para quem é</p>
                 <p className="text-sm text-muted-foreground mt-1">{service.targetAudience}</p>
+              </div>
+            )}
+            {service.notFor && (
+              <div className="border border-border rounded-lg p-4 mt-4">
+                <p className="text-sm font-medium text-foreground">Para quem não é</p>
+                <p className="text-sm text-muted-foreground mt-1">{service.notFor}</p>
               </div>
             )}
           </section>
@@ -111,6 +117,20 @@ const ServiceDetail = () => {
               ))}
             </ul>
           </section>
+
+          {service.exclusions && service.exclusions.length > 0 && (
+            <section className="mb-10">
+              <h2 className="font-heading text-xl font-semibold text-foreground mb-4">O que não entra neste escopo</h2>
+              <ul className="space-y-2">
+                {service.exclusions.map((item, i) => (
+                  <li key={i} className="flex items-start gap-2 text-muted-foreground">
+                    <span className="text-primary">•</span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           {/* Steps */}
           <section className="mb-10">
@@ -148,7 +168,7 @@ const ServiceDetail = () => {
             </div>
             <p className="text-muted-foreground">{service.typicalTimeline}</p>
             <p className="text-xs text-muted-foreground mt-2 italic">
-              * Prazos podem variar conforme órgão ambiental, complexidade do empreendimento e demanda do órgão.
+              O prazo conta a partir das informações e dos acessos combinados no início do trabalho.
             </p>
           </section>
 
