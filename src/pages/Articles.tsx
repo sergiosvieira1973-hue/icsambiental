@@ -86,7 +86,7 @@ const Articles = () => {
                   </h3>
                   <p className="text-sm text-muted-foreground mb-3 line-clamp-2">{article.excerpt}</p>
                   <div className="flex items-center gap-4 text-xs text-muted-foreground">
-                    <span className="flex items-center gap-1"><Calendar size={12} /> {new Date(article.date).toLocaleDateString('pt-BR')}</span>
+                    <span className="flex items-center gap-1"><Calendar size={12} /> {new Date(`${article.date}T12:00:00`).toLocaleDateString('pt-BR')}</span>
                     <span className="flex items-center gap-1"><Clock size={12} /> {article.readingTime}</span>
                   </div>
                 </div>

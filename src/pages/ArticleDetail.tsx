@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import Layout from '@/components/Layout';
 import SEOHead from '@/components/SEOHead';
 import { articles } from '@/data/articles';
-import { WHATSAPP_URL } from '@/lib/constants';
+import { whatsappArticleUrl } from '@/lib/constants';
 
 const ArticleDetail = () => {
   const { slug } = useParams();
@@ -52,9 +52,13 @@ const ArticleDetail = () => {
           </h1>
           <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground mb-8 pb-8 border-b border-border">
             <span className="flex items-center gap-1"><User size={14} /> {article.author}</span>
-            <span className="flex items-center gap-1"><Calendar size={14} /> {new Date(article.date).toLocaleDateString('pt-BR')}</span>
+            <span className="flex items-center gap-1"><Calendar size={14} /> {new Date(`${article.date}T12:00:00`).toLocaleDateString('pt-BR')}</span>
             <span className="flex items-center gap-1"><Clock size={14} /> {article.readingTime}</span>
           </div>
+
+          {article.coverImage && (
+            <img src={article.coverImage} alt={article.title} className="w-full rounded-lg mb-8" />
+          )}
 
           <div className="prose-custom space-y-4">
             {article.content.map((block, i) => {
@@ -92,8 +96,8 @@ const ArticleDetail = () => {
 
           <div className="bg-primary rounded-lg p-6 text-center">
             <h3 className="font-heading text-lg font-bold text-primary-foreground mb-2">Precisa de ajuda com esse tema?</h3>
-            <p className="text-primary-foreground/80 text-sm mb-4">Fale com a equipe da ICS Serviços Especializados.</p>
-            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+            <p className="text-primary-foreground/80 text-sm mb-4">Veja o <Link to="/servicos/diagnostico-contrato-limpeza-urbana" className="font-semibold underline">diagnóstico de contrato de limpeza urbana</Link> ou fale com a equipe da ICS Serviços Especializados.</p>
+            <a href={whatsappArticleUrl(article.title)} target="_blank" rel="noopener noreferrer">
               <Button variant="secondary" className="gap-2">
                 <MessageCircle size={16} /> WhatsApp
               </Button>
